@@ -31,16 +31,30 @@
 - Microsoft.Data.SqlClient (ADO.NET)
 - SQL Server LocalDB
 
+## Требования
+
+Перед запуском убедитесь, что установлены:
+- **.NET SDK** (для `dotnet run`)
+- **SQL Server LocalDB** (входит в Visual Studio, инстанс `MSSQLLocalDB`)
+
 ## Запуск
 
 ```powershell
-# 1. Создать БД и наполнить данными
+# 1. Склонировать репозиторий
+git clone https://github.com/youpohuid-bit/VegFruits.git
+cd VegFruits
+
+# 2. Создать БД и наполнить данными
 sqlcmd -S "(localdb)\MSSQLLocalDB" -E -i 01_create_db.sql -f 65001
 
-# 2. Запустить приложение
+# 3. Перейти в папку приложения
 cd VegFruitsApp
+
+# 4. Запустить приложение
 dotnet run
 ```
+
+> **Примечание:** `-f 65001` — кодировка UTF-8, чтобы русские названия записались корректно.
 
 ## Структура
 - `01_create_db.sql` — создание БД, таблицы и наполнение данными
